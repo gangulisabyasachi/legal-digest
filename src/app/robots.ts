@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     process.env.SITE_URL ||
     (process.env.NEXT_PUBLIC_APP_URL && !process.env.NEXT_PUBLIC_APP_URL.includes('localhost')
       ? process.env.NEXT_PUBLIC_APP_URL
-      : 'https://legal-digest-lovat.vercel.app')
+      : 'https://judgements.jayasreepublications.com')
   ).replace(/\/+$/, '');
 
   return {
