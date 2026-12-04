@@ -1,13 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
-import { Scale, BookOpen, Shield, Download, FileText, ExternalLink } from 'lucide-react';
+import { Scale, MapPin, Phone, Mail } from 'lucide-react';
 
 export default function Footer() {
   return (
     <footer className="bg-[#FAF9F6] border-t border-[#E2E8F0] text-gray-600 text-xs mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Brand Info */}
+          {/* Brand Info & Registered Legal Entity */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
               <div className="w-7 h-7 rounded bg-[#00263E] flex items-center justify-center text-white">
@@ -18,11 +18,33 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-gray-500 text-xs leading-relaxed">
-              An authoritative legal digest designed for judiciary, advocates, scholars, and law schools. Powered by high-precision legal AI synthesizing headnotes, ratios, and statutory citations.
+              An authoritative legal digest designed for judiciary, advocates, scholars, and law schools. Owned and published by{' '}
+              <strong className="text-[#00263E]">Jayasree Publications</strong> (Proprietor: Prithwish Ganguli).
             </p>
-            <p className="text-[11px] text-gray-400">
-              Styled with academic clarity inspired by ScienceDirect & SCC Online standards.
-            </p>
+            <div className="p-3 rounded bg-white border border-gray-200 space-y-1.5 text-[11px] text-gray-600">
+              <div className="flex items-start gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#007398] shrink-0 mt-0.5" />
+                <span>EE 73, SALT LAKE, KOLKATA 700091</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-[#007398] shrink-0" />
+                <span>
+                  <a href="tel:+918910010980" className="text-[#007398] font-medium hover:underline">
+                    +91 89100 10980
+                  </a>{' '}
+                  /{' '}
+                  <a href="tel:+917449427260" className="text-[#007398] font-medium hover:underline">
+                    +91 74494 27260
+                  </a>
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Mail className="w-3.5 h-3.5 text-[#007398] shrink-0" />
+                <a href="mailto:jayasreepublication@gmail.com" className="hover:text-[#007398] truncate">
+                  jayasreepublication@gmail.com
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Legal Research */}
@@ -88,44 +110,79 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Admin & AI Ingestion */}
+          {/* Legal, Policies & Pricing */}
           <div>
             <h4 className="font-semibold text-gray-900 uppercase tracking-wider text-[11px] mb-3">
-              Editorial Studio
+              Legal &amp; Governance
             </h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/admin/upload" className="hover:text-[#007398] transition-colors flex items-center gap-1">
-                  Upload Judgment PDF <ExternalLink className="w-3 h-3 text-gray-400" />
+                <Link href="/about" className="hover:text-[#007398] transition-colors">
+                  About Us
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="hover:text-[#007398] transition-colors">
-                  AI Headnote Pipeline Status
+                <Link href="/contact" className="hover:text-[#007398] transition-colors">
+                  Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="/admin/users" className="hover:text-[#007398] transition-colors">
-                  User & Role Governance
+                <Link href="/pricing" className="hover:text-[#007398] transition-colors">
+                  Plans &amp; Indian Pricing (INR)
                 </Link>
               </li>
               <li>
-                <span className="inline-block mt-2 px-2 py-1 bg-green-50 text-green-700 text-[10px] font-medium rounded border border-green-200">
-                  xAI Grok Engine: Active
-                </span>
+                <Link href="/terms" className="hover:text-[#007398] transition-colors">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="hover:text-[#007398] transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund-policy" className="hover:text-[#007398] transition-colors">
+                  Refund &amp; Cancellation Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-policy" className="hover:text-[#007398] transition-colors">
+                  Delivery &amp; Shipping Policy
+                </Link>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom copyright */}
-        <div className="pt-8 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between text-gray-400 text-[11px]">
-          <p>© {new Date().getFullYear()} Juridica Digest. All rights reserved. Designed for legal precision.</p>
-          <div className="flex space-x-6 mt-4 sm:mt-0">
-            <span className="hover:text-gray-600 cursor-pointer">Citation Policy</span>
-            <span className="hover:text-gray-600 cursor-pointer">Terms of Service</span>
-            <span className="hover:text-gray-600 cursor-pointer">Privacy Safeguards</span>
-            <span className="hover:text-gray-600 cursor-pointer">SCC / Bluebook Standards</span>
+        <div className="pt-8 border-t border-gray-200 flex flex-col lg:flex-row items-center justify-between gap-4 text-gray-500 text-[11px]">
+          <p className="text-center lg:text-left">
+            © {new Date().getFullYear()} Juridica Digest · Owned &amp; Operated by{' '}
+            <strong className="text-[#00263E]">Jayasree Publications</strong> (Sole Proprietorship · Prop. Prithwish Ganguli). All rights reserved.
+          </p>
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <Link href="/about" className="hover:text-[#007398] transition-colors">
+              About Us
+            </Link>
+            <Link href="/contact" className="hover:text-[#007398] transition-colors">
+              Contact Us
+            </Link>
+            <Link href="/pricing" className="hover:text-[#007398] transition-colors">
+              Pricing (INR)
+            </Link>
+            <Link href="/terms" className="hover:text-[#007398] transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/privacy-policy" className="hover:text-[#007398] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/refund-policy" className="hover:text-[#007398] transition-colors">
+              Refund Policy
+            </Link>
+            <Link href="/shipping-policy" className="hover:text-[#007398] transition-colors">
+              Shipping Policy
+            </Link>
           </div>
         </div>
       </div>

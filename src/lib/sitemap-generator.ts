@@ -16,7 +16,18 @@ const BASE_URL = (
 
 // Canonical public static routes so Vercel serverless runtime still lists them
 // even when src/app source files are not bundled into the lambda filesystem.
-const PUBLIC_STATIC_ROUTES = ['/', '/login', '/search'];
+const PUBLIC_STATIC_ROUTES = [
+  '/',
+  '/about',
+  '/contact',
+  '/login',
+  '/pricing',
+  '/privacy-policy',
+  '/refund-policy',
+  '/search',
+  '/shipping-policy',
+  '/terms',
+];
 
 // Scan src/app for static pages
 function getStaticAppRoutes(): string[] {

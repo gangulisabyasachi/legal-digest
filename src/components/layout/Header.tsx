@@ -12,8 +12,10 @@ function NavLinks({ pathname }: { pathname: string }) {
 
   const isSearchActive = pathname === '/search' && !q;
   const isSupremeCourtActive = pathname === '/search' && q === 'supreme court';
-  const isHighCourtActive = pathname === '/search' && (q === 'high court' || q.includes('high court'));
   const isWorkspaceActive = pathname === '/workspace';
+  const isPricingActive = pathname === '/pricing';
+  const isAboutActive = pathname === '/about';
+  const isContactActive = pathname === '/contact';
 
   const linkClass = (isActive: boolean) =>
     `px-3 py-1.5 rounded transition-all text-xs flex items-center gap-1.5 ${
@@ -39,19 +41,33 @@ function NavLinks({ pathname }: { pathname: string }) {
         Supreme Court
       </Link>
       <Link
-        href="/search?q=High Court"
-        aria-current={isHighCourtActive ? 'page' : undefined}
-        className={linkClass(isHighCourtActive)}
-      >
-        High Courts
-      </Link>
-      <Link
         href="/workspace"
         aria-current={isWorkspaceActive ? 'page' : undefined}
         className={linkClass(isWorkspaceActive)}
       >
         <Folder className={`w-3.5 h-3.5 ${isWorkspaceActive ? 'text-white' : 'text-[#00A3D9]'}`} />
         My Workspace
+      </Link>
+      <Link
+        href="/pricing"
+        aria-current={isPricingActive ? 'page' : undefined}
+        className={linkClass(isPricingActive)}
+      >
+        Pricing
+      </Link>
+      <Link
+        href="/about"
+        aria-current={isAboutActive ? 'page' : undefined}
+        className={linkClass(isAboutActive)}
+      >
+        About Us
+      </Link>
+      <Link
+        href="/contact"
+        aria-current={isContactActive ? 'page' : undefined}
+        className={linkClass(isContactActive)}
+      >
+        Contact Us
       </Link>
     </nav>
   );
@@ -162,8 +178,10 @@ export default function Header() {
                 <nav className="hidden md:flex items-center space-x-1 pl-4 border-l border-white/20 text-sm">
                   <span className="px-3 py-1.5 rounded text-gray-200 text-xs">Search Judgments</span>
                   <span className="px-3 py-1.5 rounded text-gray-200 text-xs">Supreme Court</span>
-                  <span className="px-3 py-1.5 rounded text-gray-200 text-xs">High Courts</span>
                   <span className="px-3 py-1.5 rounded text-gray-200 text-xs">My Workspace</span>
+                  <span className="px-3 py-1.5 rounded text-gray-200 text-xs">Pricing</span>
+                  <span className="px-3 py-1.5 rounded text-gray-200 text-xs">About Us</span>
+                  <span className="px-3 py-1.5 rounded text-gray-200 text-xs">Contact Us</span>
                 </nav>
               }
             >
